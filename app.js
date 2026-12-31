@@ -138,5 +138,12 @@
     bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0);
   }, { passive: true });
 
+  // The changelog under the disclaimer. It closes when another page opens.
+  const changelog = document.querySelector('.changelog');
+  changelog.querySelector('div').innerHTML = CHANGELOG.map(([date, changes]) =>
+    `<h2>${esc(date)}</h2><ul>${changes.map(text => `<li>${esc(text)}</li>`).join('')}</ul>`).join('');
+  changelog.addEventListener('toggle', () => { if (changelog.open) changelog.parentElement.scrollIntoView({ block: 'nearest' }); });
+  addEventListener('hashchange', () => { changelog.open = false; });
+
   render();
 }

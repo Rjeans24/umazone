@@ -25,6 +25,7 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build.
 | `glossary.js` | The Glossary, and the "?" meanings in the tables |
 | `draft.js`, `lookup.js` | Draft Builder and Check by Unique |
 | `pictures.js` | The drawings on the home page |
+| `changelog.js` | The changelog under the disclaimer. Add new updates at the top |
 | `app.js` | Pages, links and the track pages |
 | `theme.js`, `style.css` | Light and dark mode, and the look |
 | `images/`, `fonts/` | Course images and the Poppins font |

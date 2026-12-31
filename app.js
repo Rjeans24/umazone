@@ -1,5 +1,5 @@
 // Pages: #home (the main menu), #track-inherits (the racetrack list), #by-unique (courses for one unique), #left-out (skills no course lists),
-// #draft-builder, #quiz, #glossary, #<track id> and #<course id>, such as #kyoto-2000-turf-inner.
+// #draft-builder, #glossary, #<track id> and #<course id>, such as #kyoto-2000-turf-inner.
 {
   const view = document.getElementById('view');
   const LIST = DRAWERS[0]; // the drawer that holds the racetrack list
@@ -20,7 +20,7 @@
 
   // The tabs at the top of every page but the main menu. Track pages belong to the racetrack list's tab.
   function drawTabs(current) {
-    document.getElementById('tabs').innerHTML = [...DRAWERS, { id: 'glossary', name: 'Glossary' }].map(d =>
+    document.getElementById('tabs').innerHTML = DRAWERS.map(d =>
       `<a href="#${d.id}"${d.id === current ? ' aria-current="page"' : ''}>${esc(d.name)}</a>`).join('');
   }
 
@@ -40,7 +40,7 @@
       ${SKILL_SOURCE}</article>`;
   }
 
-  // What the words on this site mean. It has a tab, but no box on the main menu.
+  // What the words on this site mean.
   function drawGlossary() {
     view.innerHTML = `<h1>Glossary</h1><div class="glossary">${GLOSSARY.map(([title, terms]) =>
       `<section><h2>${esc(title)}</h2><dl>${terms.map(([term, text]) => `<div><dt>${esc(term)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl></section>`).join('')}</div>
@@ -106,8 +106,7 @@
   }
 
   const PAGES = { home: drawMenu, 'by-unique': () => drawLookup(view, listLink), 'left-out': drawLeftOut, glossary: drawGlossary,
-    [LIST.id]: drawBrowse, 'draft-builder': () => drawDraft(view),
-    quiz: () => { view.innerHTML = `<article class="empty"><h1>${esc(DRAWERS.find(d => d.id === 'quiz').name)}</h1><p class="lead">Nothing here yet. This page is ready to be built.</p></article>`; } };
+    [LIST.id]: drawBrowse, 'draft-builder': () => drawDraft(view) };
   const STYLES = { home: 'menu', 'left-out': 'leftout', 'draft-builder': 'draft' }; // pages with their own look
 
   function render() {

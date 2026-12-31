@@ -64,6 +64,13 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 60px;min-height:64
 .drawers .bar{stroke:var(--bar);stroke-width:8;stroke-linecap:round}
 .drawers .box{fill:var(--box)}
 .drawers .mark{fill:none;stroke:var(--mark);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+/* The glossary: gold question marks, a term and its meaning. */
+.drawers circle.ask{fill:none;stroke:var(--gold);stroke-width:2}
+.drawers text.ask{fill:var(--gold);font-size:15px;font-weight:700;text-anchor:middle}
+.drawers :is(.term,.lines,.rule){fill:none;stroke-linecap:round}
+.drawers .term{stroke:light-dark(#8193b8,#6f86b8);stroke-width:8}
+.drawers .lines{stroke:light-dark(#c6d0e4,#31456f);stroke-width:5}
+.drawers .rule{stroke:var(--line)}
 .drawers b{display:block;font-size:22px;line-height:1.25}
 .drawers span{display:block;margin-top:6px;color:var(--soft)}
 .drawers a:is(:hover,:focus-visible){border-color:var(--hover)}
@@ -149,10 +156,9 @@ h1{font-size:clamp(30px,4vw,40px);letter-spacing:-.01em}
 .overlap th small{display:block;color:var(--soft);font-weight:400}
 .back{justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-bottom:18px;padding:0 16px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
 .back:hover{color:var(--hover);border-color:var(--hover)}
-.empty h1{margin-bottom:12px}
 .lead{font-size:20px;line-height:1.45;max-width:62ch;margin:0}
 
-:is(.courses,.empty){max-width:1000px;margin-inline:auto}
+.courses{max-width:1000px;margin-inline:auto}
 .courses h1{margin:4px 0 10px}
 .bar a{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 15px;font-size:19px;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font-weight:600;white-space:nowrap}
 .bar a[aria-current]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}

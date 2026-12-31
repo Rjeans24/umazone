@@ -5,7 +5,7 @@
 const DRAWERS = [
   { id: 'track-inherits', name: 'Track Inherits', note: 'Look up which acceleration uniques are worth inheriting for each course' },
   { id: 'draft-builder', name: 'Draft Builder', note: 'Set your picks and bans to see which acceleration uniques the courses share' },
-  { id: 'quiz', name: 'Quiz (for puppy)', note: 'Coming soon' },
+  { id: 'glossary', name: 'Glossary', note: 'See what the skill, race and condition terms mean' },
 ];
 
 // One line per track: id, name, location.

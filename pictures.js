@@ -30,6 +30,10 @@ const PICTURES = {
       `<path class="bar" d="M102 ${mid}H${102 + bar}"/><rect class="box" x="258" y="${y + 7}" width="26" height="26" rx="6"/>
       <path class="mark" d="${pick ? `M264 ${mid}L269 ${mid + 6}L279 ${mid - 6.5}` : `M264.5 ${mid - 6.5}L277.5 ${mid + 6.5}M277.5 ${mid - 6.5}L264.5 ${mid + 6.5}`}"/></g>`;
   }).join('')),
-  // The user's own game screenshot.
-  quiz: menuPicture('<image href="images/quiz.jpg" width="310" height="273"/>'),
+  // A glossary page: a "?", the term and two lines of meaning in each row.
+  glossary: menuPicture([[64, 142, 96], [46, 128, 112], [72, 146, 74], [54, 118, 130], [66, 140, 90]].map(([term, one, two], i) => {
+    const mid = 36 + i * 46;
+    return `<circle class="ask" cx="31" cy="${mid}" r="12"/><text class="ask" x="31" y="${mid + 5.5}">?</text><path class="term" d="M58 ${mid}h${term}"/>
+      <path class="lines" d="M150 ${mid - 6}h${one - 8}M150 ${mid + 7}h${two}"/><path class="rule" d="M16 ${mid + 23}H294"/>`;
+  }).join('')),
 };

@@ -1,0 +1,277 @@
+/* Poppins, kept with the site so nothing loads from elsewhere. */
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/poppins-400-italic.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a101d);--ink:light-dark(#17213a,#e8edf7);--soft:light-dark(#54617a,#a3b0c9);--line:light-dark(#dae1ec,#24324f);--card:light-dark(#f3f6fb,#111a2e);--accent:light-dark(#8a5a00,#f2c25b);--gold:light-dark(#d99a1c,#f2c25b);--hover:light-dark(#6b3fc4,#f2c25b);--on:light-dark(#fff,#231a05);
+--glow:radial-gradient(ellipse 75% 85% at 18% -10%,light-dark(#dfe8f9,#121d3a),#0000),radial-gradient(ellipse 65% 75% at 100% 110%,light-dark(#e8eefa,#0f1931),#0000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* The Light / Dark switch wins over everything else. */
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+/* A soft glow behind every page. It stays put while the page scrolls. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--glow)}
+h1,h2,h3{line-height:1.15;margin:0}
+a{color:var(--accent)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main:focus{outline:0}
+/* On short pages, the bottom line still sits at the bottom of the screen. */
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto;padding-block:34px 56px}
+[hidden]{display:none!important}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1640px)/2),4vw)}
+
+/* One bar on every page: the site name, the pages, and light / dark. */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 60px;min-height:64px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none}
+/* The home button: a small house in a box. The site name beside it goes home too. */
+.brand svg{width:38px;height:38px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand:hover svg{color:var(--hover);border-color:var(--hover)}
+#tabs{display:flex;flex-wrap:wrap;gap:0 clamp(24px,4vw,56px)}
+#tabs a{display:flex;align-items:center;min-height:64px;margin-bottom:-1px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent}
+#tabs a:hover{color:var(--ink)}
+#tabs a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.theme{display:flex;gap:2px;margin-left:auto;padding:3px;background:var(--card);border-radius:8px}
+.theme button{min-height:34px;padding:0 14px;border:0;border-radius:6px;background:none;color:var(--soft);font-size:15px}
+.theme button:hover{color:var(--ink)}
+.theme button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+
+/* Main menu: the site name, one line about it and three choices. */
+[data-page=menu] :is(.brand,#tabs){display:none}
+[data-page=menu] header{position:absolute;inset:0 0 auto;border:0}
+[data-page=menu] main{display:grid;align-content:center;justify-content:center;grid-template-columns:minmax(0,960px);padding-block:84px 24px}
+[data-page=menu] h1{font-size:clamp(44px,6vw,64px)}
+.intro{margin:10px 0 40px;font-size:clamp(16px,1.75vw,19px);color:var(--soft);text-wrap:balance}
+.drawers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.drawers a{position:relative;overflow:hidden;padding:218px 24px 26px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+/* The pictures have no edge: they fade into the box behind the title. */
+.drawers svg{position:absolute;inset:0 0 auto;width:100%;height:260px;mask-image:linear-gradient(#000 58%,#0000 94%)}
+.drawers :is(b,span){position:relative}
+.drawers :is(.rest,.spurt){fill:none;stroke-linecap:round;stroke-linejoin:round}
+.drawers .rest{stroke:light-dark(#8193b8,#6f86b8)}
+.drawers .spurt{stroke:var(--gold)}
+.drawers .dot{fill:var(--gold)}
+.drawers .glow{fill:var(--gold);opacity:.25}
+/* The draft list: picks are green, the ban is red. */
+.drawers :is(.pick,.ban){position:static;padding:0;background:none;border:0}
+.drawers .pick{--fill:light-dark(#e3f4ea,#152a33);--edge:light-dark(#8cc9a5,#2f6a5c);--line2:light-dark(#6f9f86,#9fc4bd);--bar:light-dark(#8fbfa3,#8fb8b0);--box:light-dark(#2f9e68,#56c596);--mark:light-dark(#fff,#08211a)}
+.drawers .ban{--fill:light-dark(#fbe6e9,#2b1a28);--edge:light-dark(#e0a0ab,#8a4358);--line2:light-dark(#c3a3aa,#5f5268);--gold:light-dark(#c3a3aa,#5f5268);--bar:light-dark(#e3c0c6,#54394a);--box:light-dark(#cf4a5f,#d4657a);--mark:light-dark(#fff,#2a0d16)}
+.drawers .row{fill:var(--fill);stroke:var(--edge);stroke-width:1.3}
+.drawers :is(.pick,.ban) .rest{stroke:var(--line2)}
+.drawers .bar{stroke:var(--bar);stroke-width:8;stroke-linecap:round}
+.drawers .box{fill:var(--box)}
+.drawers .mark{fill:none;stroke:var(--mark);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.drawers b{display:block;font-size:22px;line-height:1.25}
+.drawers span{display:block;margin-top:6px;color:var(--soft)}
+.drawers a:is(:hover,:focus-visible){border-color:var(--hover)}
+.drawers a:is(:hover,:focus-visible) b{color:var(--hover)}
+
+h1{font-size:clamp(30px,4vw,40px);letter-spacing:-.01em}
+/* The track list's title, with the link to Check by Unique on the right. */
+.title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px}
+.title p{margin:0;font-size:19px}
+.title a{font-weight:600}
+.browse{margin-top:28px}
+.browse h2{font-size:20px;color:var(--soft);font-weight:600;margin-bottom:8px}
+/* Its own page: which skills are missing on purpose, and why. */
+.leftout>p{margin:8px 0 0;color:var(--soft)}
+.leftout table{width:100%;margin:18px 0;border-collapse:collapse;table-layout:fixed;line-height:1.5}
+.leftout :is(th,td){padding:13px 24px 13px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.leftout thead th{font-weight:400;color:var(--soft);border-color:var(--ink);white-space:nowrap}
+.leftout thead th:first-child{width:19%}
+.leftout thead th:nth-child(2){width:7.5%}
+.leftout thead th:nth-child(n+3):nth-child(-n+5){width:8.7%;padding-right:8px}
+.leftout thead th:nth-child(6){width:20%}
+.leftout th small{display:block;font-weight:400;color:var(--soft)}
+.leftout td b{display:block}
+.list{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+.list li{break-inside:avoid}
+.list a{position:relative;isolation:isolate;display:block;min-height:56px;padding:12px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.list b{display:block;font-size:18px}
+.list small{color:var(--soft);font-size:14px}
+.list a::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:0 8px 0 0;background:linear-gradient(90deg,#0000 22%,light-dark(#0000,#2a2350a6) 70%,light-dark(#0000,#263a78b3));opacity:0;transition:opacity .15s}
+.list a:is(:hover,:focus-visible){border-color:var(--hover)}
+.list a:is(:hover,:focus-visible)::before{opacity:1}
+.list a:is(:hover,:focus-visible) b{color:var(--hover)}
+[data-page=draft] main{padding-top:22px}
+[data-page=draft] h1{font-size:34px}
+/* Clear all, next to the Draft Builder's title. */
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.tools h1{margin-right:16px}
+.tools button{min-height:38px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.tools button:hover:not(:disabled){color:var(--hover);border-color:var(--hover)}
+.tools button:disabled{opacity:.45;cursor:default}
+.tools output{color:var(--soft)}
+/* Draft builder: small course boxes on the left, their skills on the right. */
+.draft{margin-top:16px;display:grid;grid-template-columns:minmax(310px,2fr) minmax(0,4fr);gap:16px;align-items:start}
+.picks{position:sticky;top:12px;display:grid;gap:6px}
+.pick{position:relative;padding:6px 10px 7px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.tiebreaker{padding-left:7px;border-left:4px solid var(--accent)}
+.pick:focus-within{z-index:3}
+.pick label{display:block;margin-bottom:3px;font-weight:600;font-size:16px;line-height:1.2}
+.combo{position:relative}
+.combo input{width:100%;min-height:38px;padding:0 10px;background:var(--bg);border:1px solid var(--soft);border-radius:8px;text-overflow:ellipsis}
+.combo ul{position:absolute;z-index:2;inset:calc(100% + 4px) 0 auto;max-height:290px;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--soft);border-radius:8px;box-shadow:0 8px 20px #0006}
+.combo li{padding:8px 10px;border-radius:6px;cursor:pointer}
+.combo li[aria-selected=true]{background:var(--card)}
+.combo li:is(.active,:hover):not(.none){background:var(--accent);color:var(--on)}
+.combo .none{color:var(--soft);cursor:default}
+.picked{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:14px;line-height:1.3}
+.picked:empty{display:none}
+.stat{flex:1;color:var(--soft)}
+.picked a{padding:6px 4px}
+.picked button{min-height:30px;padding:0 9px;background:none;border:1px solid var(--soft);border-radius:8px}
+.picked .ban{min-width:60px;border-color:#e0364a;color:light-dark(#b3172b,#ff8794);font-weight:600}
+.picked .ban:hover{background:#c4152b;color:#fff}
+/* Banned: a red overlay over the whole box, with only the course name, "Banned" and Unban above it. */
+.banned{border-color:#e0364a}
+.banned::after{content:"";position:absolute;inset:0;background:#c4152b80;border-radius:6px}
+.banned input{position:relative;z-index:1;background:none;border-color:transparent;opacity:1;-webkit-text-fill-color:var(--ink)}
+.banned .stat{position:relative;z-index:1;color:var(--ink);font-weight:700;font-size:15px}
+.banned .ban{position:relative;z-index:1;background:#fff;border-color:#fff;color:#8f0f1f}
+.overlap.skills{max-width:none;margin:0;padding:16px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.overlap h2{font-size:24px}
+.overlap table{margin-bottom:26px;font-size:15px;line-height:1.4;table-layout:fixed}
+.overlap table:last-child{margin-bottom:0}
+.overlap.skills h3{margin:16px 0 2px;font-size:17px;color:light-dark(#2f3b57,#d5def2)}
+.overlap.skills :is(th,td){padding:7px 9px}
+.overlap.skills td:nth-child(n):nth-child(n){white-space:normal}
+.overlap thead th{width:13%}
+.overlap thead th:first-child{width:40.5%}
+.overlap thead th:nth-child(3){width:11%}
+.overlap thead th:nth-child(4){width:15.5%;padding-right:0!important}
+.overlap thead th:last-child{width:33%}
+.overlap .who{display:none}
+.overlap.skills th small:not(.under){margin-top:2px;color:var(--ink)}
+.overlap th small{display:block;color:var(--soft);font-weight:400}
+.back{justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-bottom:18px;padding:0 16px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
+.back:hover{color:var(--hover);border-color:var(--hover)}
+.empty h1{margin-bottom:12px}
+.lead{font-size:20px;line-height:1.45;max-width:62ch;margin:0}
+
+:is(.courses,.empty){max-width:1000px;margin-inline:auto}
+.courses h1{margin:4px 0 10px}
+.bar a{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 15px;font-size:19px;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font-weight:600;white-space:nowrap}
+.bar a[aria-current]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.bar a:hover{color:var(--hover);border-color:var(--hover)}
+.bar{position:sticky;top:0;z-index:2;display:grid;gap:8px;margin-top:20px;padding:10px 0}
+/* Kyoto has 11 turf courses. Slimmer buttons keep them on one row. */
+.bar.tight ul{gap:5px}
+.bar.tight a{gap:4px;padding:0 8px;font-size:18px}
+.bar.tight small{font-size:14px}
+/* At the top of the screen the buttons sit on a full-width strip: sepia in light mode, near black in dark mode. */
+.bar.stuck::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 calc(50% - 50vw);width:100vw;background:light-dark(#f4e9d3,#0a101d);border-bottom:1px solid light-dark(#e0cfac,#24324f)}
+.bar.stuck a{background:light-dark(#fffaf0,#111a2e)}
+.bar.stuck a:not([aria-current],:hover){border-color:light-dark(#e0cfac,#24324f)}
+.bar.stuck :is(b,small){color:light-dark(#6b5a3a,#a3b0c9)}
+.bar div{display:grid;grid-template-columns:60px 1fr;align-items:start}
+.bar b{line-height:46px;font-size:18px;color:var(--soft)}
+.bar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bar small{font-size:15px;font-weight:400;color:var(--soft)}
+.courses section{padding:28px 0 12px}
+.courses .stats{margin-left:14px;font-weight:400;font-size:20px;color:light-dark(#2f3b57,#d5def2)}
+figure{margin:12px 0 0;max-width:1000px}
+figure img{display:block;width:100%;height:auto;background:#fff;border-radius:8px}
+.pair figure+figure{margin-top:20px}
+figcaption{margin-top:6px;color:var(--soft);font-size:14px}
+
+.skills{max-width:1000px;margin-top:28px}
+.skills table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.skills th,.skills td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.skills thead th{color:var(--soft);font-weight:400;border-color:var(--ink)}
+.skills td:nth-child(n+3):nth-child(-n+6){white-space:nowrap}
+.skills em{color:var(--soft)}
+.skills td em{display:block}
+.skills h3{margin-top:32px;font-size:20px}
+/* The line above the skills runs across the whole window. */
+.courses .skills::before{content:'';display:block;height:1px;margin-bottom:24px;background:var(--line);box-shadow:0 0 0 100vmax var(--line);clip-path:inset(0 -100vmax)}
+.courses .skills>h3:first-of-type{margin:0 0 6px}
+.top{display:block;padding:10px 0;background:none;border:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.top:hover{color:var(--hover)}
+/* Track pages: set column widths, so the numbers are spread out and line up from table to table. On wide screens the tables are wider than the maps. */
+.courses .skills table{table-layout:fixed}
+.courses .skills :is(th,td){padding:13px 24px 13px 0}
+.courses .skills :is(th,td):first-child{padding-left:12px}
+.courses .skills thead th{white-space:nowrap}
+.courses .skills thead th:first-child{width:19.5%}
+.courses .skills :is(th,td):nth-child(n+4){padding-right:8px}
+.courses .skills thead th:nth-child(2){width:18%}
+.courses .skills thead th:nth-child(3){width:8.5%}
+.courses .skills thead th:nth-child(n+4):nth-child(-n+6){width:9.7%}
+.courses .skills td:nth-child(n+3):nth-child(-n+6){white-space:normal}
+@media(min-width:1300px){.courses section{--w:min(1240px,100vw - 120px)}.courses .skills{width:var(--w);max-width:none;margin-inline:calc((100% - var(--w))/2)}.courses .top{margin-left:calc((100% - var(--w))/2)}.courses .skills thead th:nth-child(2){width:19%}}
+@media(max-width:800px){.courses .skills table{table-layout:auto}.courses .skills :is(th,td){padding-right:12px}.courses .skills thead th{white-space:normal}}
+.source{color:var(--soft);font-size:14px}
+
+/* Glossary: groups side by side when there is room, each term beside its meaning. */
+.glossary{columns:2;column-gap:72px;margin-top:12px}
+.glossary section{break-inside:avoid;padding:18px 0 14px}
+.glossary h2{padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.glossary :is(dl,dd){margin:0}
+.glossary dl div{display:grid;grid-template-columns:190px 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.glossary dt{font-weight:700}
+@media(max-width:1250px){.glossary{columns:1;max-width:900px}}
+@media(max-width:640px){.glossary dl div{grid-template-columns:1fr}}
+
+/* Check by unique: the uniques on top, then the courses of the chosen one. */
+.uniques{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:20px}
+.uniques button{min-height:58px;padding:8px 14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;line-height:1.35}
+.uniques b{display:block;font-weight:600}
+.uniques small{color:var(--soft)}
+.uniques button:hover{border-color:var(--hover)}
+.uniques button:hover b{color:var(--hover)}
+.uniques button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.found.skills{max-width:none;margin-top:28px}
+.found>p{margin:14px 0 0;color:var(--soft)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(max(500px,40%),100%),1fr));gap:36px 56px;margin-top:28px;align-items:start}
+.lists h2{margin-bottom:6px;font-size:20px}
+.lists table{table-layout:fixed}
+.lists thead th:first-child{width:140px}
+.lists thead th:last-child{width:31%}
+.lists td:nth-child(2){padding-right:56px}
+.lists td:nth-child(n+2):nth-child(n+2){white-space:normal}
+.lists span{white-space:nowrap}
+
+/* The disclaimer, on one line at the very bottom of every page. */
+footer{padding-block:20px;border-top:1px solid var(--line);font-size:clamp(15px,1.55vw,18px);color:light-dark(#2f3b57,#d5def2)}
+[data-page=menu] footer{border:0;text-align:center;text-wrap:balance}
+.more{margin:4px 0 0}
+:is([data-page=menu],[data-page=leftout]) .more{display:none}
+
+@media(max-width:640px){.list{columns:1}.drawers{grid-template-columns:minmax(0,1fr)}#tabs{order:3;flex-basis:100%}#tabs a{min-height:44px}}
+/* Full-size screens: more room, so each skill fits on one line. */
+/* In a short window the boxes are taller than the screen, so let them scroll with the page. */
+@media(max-width:1699px) and (max-height:900px),(max-height:720px){.picks{position:static}}
+@media(min-width:1500px){.list{columns:3}}
+@media(min-width:1700px){
+header,main,footer{padding-inline:max(56px,calc((100vw - 1920px)/2))}
+.draft{grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:44px}
+.pick{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;column-gap:10px}
+.pick label{margin:0}
+.picked{grid-column:2}
+.overlap.skills{padding:22px 30px 26px}
+.overlap table{font-size:16px}
+.overlap .who{display:table-cell}
+.overlap th small.under{display:none}
+.overlap.skills :is(th,td){padding:6px 10px}
+.overlap thead th:first-child{width:28.7%}
+.overlap thead th:nth-child(2){width:20.5%}
+.overlap thead th:nth-child(3){width:7%}
+.overlap thead th:nth-child(4){width:10.8%;padding-right:0!important}
+.overlap thead th:last-child{width:33%}
+.overlap td em{display:inline}
+.overlap td em:not(:first-child)::before{content:" · "}
+}
+@media(max-width:860px){.draft{grid-template-columns:minmax(0,1fr)}.picks{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* The small "?" beside a term, and the box that shows its meaning. */
+.end{white-space:nowrap}
+.hint{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:5px;padding:0;background:none;color:var(--accent);border:1px solid var(--accent);border-radius:50%;font:600 11px/1 Poppins,system-ui,sans-serif;vertical-align:1px;cursor:help;position:relative}
+h2 .hint{width:19px;height:19px;font-size:12px;vertical-align:3px}
+.hint::after{content:"";position:absolute;inset:-6px} /* easier to hit than it looks */
+.hint:is(:hover,:focus-visible){background:var(--accent);color:var(--bg)}
+.tip{position:fixed;z-index:5;max-width:min(320px,calc(100vw - 16px));padding:10px 14px;background:light-dark(#fff,#1a2540);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px light-dark(#17213a2e,#0008);font-size:15px;line-height:1.5;pointer-events:none}

@@ -30,6 +30,10 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build.
 | `theme.js`, `style.css` | Light and dark mode, and the look |
 | `images/`, `fonts/` | Course images and the Poppins font |
 
+## Editing a file by hand
+
+`index.html` links each script and stylesheet with a code, such as `changelog.js?v=1a2b3c4d`. After you edit a file, change its code there to anything new, so visitors' browsers get the new file right away instead of a saved copy.
+
 ## Privacy and security
 
 There are no accounts, cookies or tracking. The draft and the light / dark choice are saved only in the visitor's own browser. A Content Security Policy in `index.html` lets the page load only its own files and blocks everything else, so if you ever add a script, font or image from another site, allow it there first.

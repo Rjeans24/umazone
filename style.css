@@ -262,7 +262,7 @@ footer{padding-block:20px;border-top:1px solid var(--line);font-size:clamp(15px,
 @media(max-width:640px){.list{columns:1}.drawers{grid-template-columns:minmax(0,1fr)}#tabs{order:3;flex-basis:100%}#tabs a{min-height:44px}}
 /* Full-size screens: more room, so each skill fits on one line. */
 /* In a short window the boxes are taller than the screen, so let them scroll with the page. */
-@media(max-width:1699px) and (max-height:900px),(max-height:720px){.picks{position:static}}
+@media(max-width:1699px) and (max-height:1000px),(max-height:800px){.picks{position:static}}
 @media(min-width:1500px){.list{columns:3}}
 @media(min-width:1700px){
 header,main,footer{padding-inline:max(56px,calc((100vw - 1920px)/2))}

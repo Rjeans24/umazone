@@ -1,4 +1,4 @@
-// Draft Builder: a tiebreaker and six picks, each with a searchable drop-down of every course (racetrack, distance and surface).
+// Draft Builder: a tiebreaker and seven picks, each with a searchable drop-down of every course (racetrack, distance and surface).
 const DRAFT_COURSES = TOPICS.flatMap(t => COURSES[t.id].map(c => ({
   id: courseId(t.id, c),
   title: t.title + ' ' + courseName(c),
@@ -8,7 +8,7 @@ const DRAFT_COURSES = TOPICS.flatMap(t => COURSES[t.id].map(c => ({
   words: [t.title, c.metres + 'm', 'm', c.surface, ...(c.ring?.split('-') ?? [])].map(w => w.toLowerCase()),
 })));
 const draftCourse = id => DRAFT_COURSES.find(c => c.id === id);
-const DRAFT_NAMES = ['Tiebreaker', 'Pick #1', 'Pick #2', 'Pick #3', 'Pick #4', 'Pick #5', 'Pick #6'];
+const DRAFT_NAMES = ['Tiebreaker', 'Pick #1', 'Pick #2', 'Pick #3', 'Pick #4', 'Pick #5', 'Pick #6', 'Pick #7'];
 const DRAFT_BOXES = DRAFT_NAMES.length;
 const canBan = i => i > 0; // the tiebreaker can't be banned
 let draftPicks = Array(DRAFT_BOXES).fill(null); // the course id in each box, or null

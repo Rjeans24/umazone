@@ -3,6 +3,7 @@ const CHANGELOG = [
   ['January 1, 2027', [
     'Added this changelog.',
     'Added a Glossary box to the home page.',
+    'Draft Builder: added a Pick #7 box.',
   ]],
   ['December 31, 2026', [
     'First version, with all 118 courses on 14 racetracks.',

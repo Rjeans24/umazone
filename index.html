@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Protection: the page may load only its own files. Everything else is blocked, including scripts from other sites and scripts written into the page. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- Protection: the page may load only its own files, and may send only to the visitor counter. Everything else is blocked, including scripts from other sites and scripts written into the page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://rjeans.goatcounter.com/count; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Check acceleration inherits for all 118 Uma Musume courses, and compare them for your draft.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -34,5 +34,7 @@
 <script src="lookup.js?v=209bc1ee"></script>
 <script src="changelog.js?v=6ad971c3"></script>
 <script src="app.js?v=47d13a02"></script>
+<script src="count.js?v=792b7abd" data-goatcounter="https://rjeans.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}'></script>
+<script src="counter.js?v=7ab2e315"></script>
 </body>
 </html>

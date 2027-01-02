@@ -1,4 +1,4 @@
-// Draft Builder: a tiebreaker and seven picks, each with a searchable drop-down of every course (racetrack, distance and surface).
+// Draft Builder: a tiebreaker and eight picks, each with a searchable drop-down of every course (racetrack, distance and surface).
 const DRAFT_COURSES = TOPICS.flatMap(t => COURSES[t.id].map(c => ({
   id: courseId(t.id, c),
   title: t.title + ' ' + courseName(c),
@@ -8,8 +8,9 @@ const DRAFT_COURSES = TOPICS.flatMap(t => COURSES[t.id].map(c => ({
   track: t.id, metres: c.metres, surface: c.surface, ring: ringName(c),
   words: [t.title, c.metres + 'm', 'm', c.surface, ...(c.ring?.split('-') ?? [])].map(w => w.toLowerCase()),
 })));
+const DRAFT_LIST = DRAFT_COURSES.toSorted((a, b) => a.track.localeCompare(b.track)); // the drop-down: racetracks A to Z, each with its turf and then its dirt courses
 const draftCourse = id => DRAFT_COURSES.find(c => c.id === id);
-const DRAFT_NAMES = ['Tiebreaker', 'Pick #1', 'Pick #2', 'Pick #3', 'Pick #4', 'Pick #5', 'Pick #6', 'Pick #7'];
+const DRAFT_NAMES = ['Tiebreaker', 'Pick #1', 'Pick #2', 'Pick #3', 'Pick #4', 'Pick #5', 'Pick #6', 'Pick #7', 'Pick #8'];
 const DRAFT_BOXES = DRAFT_NAMES.length;
 const canBan = i => i > 0; // the tiebreaker can't be banned
 let draftPicks = Array(DRAFT_BOXES).fill(null); // the course id in each box, or null
@@ -99,7 +100,7 @@ function setUpBox(box, i) {
   function open(query) {
     const q = query.trim().toLowerCase();
     // Every typed word must start a word of the name, so "tokyo 1600", "1600 dirt" and "kyoto outer" all work.
-    found = DRAFT_COURSES.filter(c => q.split(/\s+/).every(word => c.words.some(w => w.startsWith(word))));
+    found = DRAFT_LIST.filter(c => q.split(/\s+/).every(word => c.words.some(w => w.startsWith(word))));
     active = q && found.length ? 0 : -1;
     menu.innerHTML = found.length
       ? found.map((c, n) => `<li role="option" id="options${i}-${n}" aria-selected="${c.id === draftPicks[i]}">${esc(c.title)}</li>`).join('')

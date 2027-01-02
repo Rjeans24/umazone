@@ -26,7 +26,7 @@
 
   function drawBrowse() {
     view.innerHTML = `<div class="title"><h1>${esc(LIST.name)}</h1><p>Don’t know which track to check? <a href="#by-unique">Check by unique instead</a>.</p></div><section class="browse"><h2>Racetrack List</h2><ul class="list">` +
-      TOPICS.map(t => `<li><a href="#${t.id}"><b>${esc(t.title)}</b><small>${esc(t.place)}</small></a></li>`).join('') + `</ul></section>`;
+      TOPICS.toSorted((a, b) => a.title.localeCompare(b.title)).map(t => `<li><a href="#${t.id}"><b>${esc(t.title)}</b><small>${esc(t.place)}</small></a></li>`).join('') + `</ul></section>`;
   }
 
   // Which acceleration uniques no course lists, and why. The line at the bottom of every page links here.

@@ -4,6 +4,7 @@ const DRAFT_COURSES = TOPICS.flatMap(t => COURSES[t.id].map(c => ({
   title: t.title + ' ' + courseName(c),
   short: t.title + '\u00a0' + c.metres + '\u00a0m', // no line breaks inside the name
   stats: c.stats,
+  flat: c.flat,
   track: t.id, metres: c.metres, surface: c.surface, ring: ringName(c),
   words: [t.title, c.metres + 'm', 'm', c.surface, ...(c.ring?.split('-') ?? [])].map(w => w.toLowerCase()),
 })));
@@ -52,6 +53,7 @@ function drawDraft(view, cleared = null) {
     <div class="combo">
       <input id="pick${i}" type="text" role="combobox" autocomplete="off" placeholder="Try “Tokyo 1600”" aria-expanded="false" aria-autocomplete="list" aria-controls="options${i}">
       <ul id="options${i}" role="listbox" aria-label="Courses" hidden></ul>
+      <button type="button" class="hint">?</button>
     </div>
     <div class="picked"></div></section>`).join('')}</div>
     <section class="overlap skills" aria-live="polite"></section></div>`;
@@ -72,11 +74,15 @@ function draftChanged() {
   drawOverlap();
 }
 
-// The line under a box. A banned box gets a red overlay and is locked until it is unbanned.
+// The "?" in a box, which shows the flat map of its course, and the line under it. A banned box gets a red overlay and is locked until it is unbanned.
 function showPick(box, i) {
   const course = draftCourse(draftPicks[i]), banned = draftBans[i];
   box.classList.toggle('banned', banned);
   box.querySelector('input').disabled = banned;
+  const map = box.querySelector('.hint');
+  map.hidden = !course;
+  map.dataset.course = course?.id ?? '';
+  map.setAttribute('aria-label', `Flat map of ${course?.title}`);
   box.querySelector('.picked').innerHTML = course
     ? `<span class="stat">${banned ? 'Banned' : course.stats ? 'Threshold: ' + statNames(course.stats) : 'No threshold'}</span><a href="#${course.id}">Open</a>` +
       `<button type="button" class="clear"${banned ? ' disabled' : ''}>Clear</button>${canBan(i) ? `<button type="button" class="ban">${banned ? 'Unban' : 'Ban'}</button>` : ''}`

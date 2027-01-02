@@ -48,6 +48,7 @@ const hintMark = (word, text = meaning(word)) => `<button type="button" class="h
 const withHints = text => esc(text).replace(HINT_WORDS, word => word.replace(/\S+$/, last => `<span class="end">${last}${hintMark(word)}</span>`));
 
 // One small box shows the meaning, above the "?", or below it when there is no room.
+// In Draft Builder it shows the flat map of a course instead, beside the "?" so the other picks stay in view.
 {
   const tip = document.createElement('div');
   tip.className = tip.id = 'tip';
@@ -66,6 +67,12 @@ const withHints = text => esc(text).replace(HINT_WORDS, word => word.replace(/\S
     const w = on.getBoundingClientRect(), t = tip.getBoundingClientRect();
     const cover = document.querySelector('.bar.stuck')?.offsetHeight ?? 0; // don't slide under the course buttons
     if (moved && (w.bottom < cover || w.top > innerHeight)) return hide(); // the word went out of sight
+    const beside = on.closest('.pick')?.getBoundingClientRect().right + 8;
+    if (beside + t.width + 8 < document.documentElement.clientWidth) {
+      tip.style.left = beside + 'px';
+      tip.style.top = Math.max(8, Math.min(w.top + w.height / 2 - t.height / 2, innerHeight - t.height - 8)) + 'px';
+      return;
+    }
     tip.style.left = Math.max(8, Math.min(w.left + w.width / 2 - t.width / 2, document.documentElement.clientWidth - t.width - 8)) + 'px';
     tip.style.top = (w.top - t.height - 8 > cover ? w.top - t.height - 8 : w.bottom + 8) + 'px';
   };
@@ -78,7 +85,10 @@ const withHints = text => esc(text).replace(HINT_WORDS, word => word.replace(/\S
     if (!mark) return;
     on = mark;
     mark.setAttribute('aria-describedby', 'tip');
-    tip.textContent = mark.dataset.text;
+    const course = draftCourse(mark.dataset.course);
+    tip.classList.toggle('map', Boolean(course));
+    if (course) tip.innerHTML = `<img src="images/${course.id}-flat.webp" width="${course.flat[0]}" height="${course.flat[1]}" alt="Flat map of ${esc(course.title)}">`;
+    else tip.textContent = mark.dataset.text;
     tip.hidden = false;
     place();
   };

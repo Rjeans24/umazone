@@ -113,7 +113,7 @@ h1{font-size:clamp(30px,4vw,40px);letter-spacing:-.01em}
 .tools button:disabled{opacity:.45;cursor:default}
 .tools output{color:var(--soft)}
 /* Draft builder: small course boxes on the left, their skills on the right. */
-.draft{margin-top:16px;display:grid;grid-template-columns:minmax(310px,2fr) minmax(0,4fr);gap:16px;align-items:start}
+.draft{margin-top:16px;display:grid;grid-template-columns:minmax(340px,2.1fr) minmax(0,3.9fr);gap:16px;align-items:start}
 .picks{position:sticky;top:12px;display:grid;gap:6px}
 .pick{position:relative;padding:6px 10px 7px;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .tiebreaker{padding-left:7px;border-left:4px solid var(--accent)}
@@ -266,7 +266,7 @@ footer{padding-block:20px;border-top:1px solid var(--line);font-size:clamp(15px,
 @media(min-width:1500px){.list{columns:3}}
 @media(min-width:1700px){
 header,main,footer{padding-inline:max(56px,calc((100vw - 1920px)/2))}
-.draft{grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:44px}
+.draft{grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:44px}
 .pick{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;column-gap:10px}
 .pick label{margin:0}
 .picked{grid-column:2}
@@ -293,3 +293,8 @@ h2 .hint{width:19px;height:19px;font-size:12px;vertical-align:3px}
 .hint::after{content:"";position:absolute;inset:-6px} /* easier to hit than it looks */
 .hint:is(:hover,:focus-visible){background:var(--accent);color:var(--bg)}
 .tip{position:fixed;z-index:5;max-width:min(320px,calc(100vw - 16px));padding:10px 14px;background:light-dark(#fff,#1a2540);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px light-dark(#17213a2e,#0008);font-size:15px;line-height:1.5;pointer-events:none}
+.tip.map{width:min(640px,calc(100vw - 16px));max-width:none;padding:6px}
+.tip img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+.combo .hint{position:absolute;z-index:1;top:10px;right:11px;width:19px;height:19px;margin:0;font-size:12px}
+.combo:has(.hint:not([hidden])) input{padding-right:34px}
+.banned .hint:not(:hover,:focus-visible){color:var(--ink);border-color:var(--ink)}

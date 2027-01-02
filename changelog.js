@@ -1,5 +1,8 @@
 // The changelog under the disclaimer: [date, [what changed]]. Add new updates at the top.
 const CHANGELOG = [
+  ['January 2, 2027', [
+    'Draft Builder: point at the “?” in a box to see the flat map of its course.',
+  ]],
   ['January 1, 2027', [
     'Added this changelog.',
     'Added a Glossary box to the home page.',
